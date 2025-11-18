@@ -213,6 +213,7 @@ checkpoints/
 yolo.py
 yolo_BYOL.py
 
+.idea/
 .vscode/
 .DS_Store/
 */__pycache__/
