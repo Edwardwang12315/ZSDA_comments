@@ -209,5 +209,9 @@ __marimo__/
 
 checkpoints/
 
+# 额外功能文件
+yolo.py
+yolo_BYOL.py
+
 .vscode/
 */__pycache__/
