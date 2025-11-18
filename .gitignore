@@ -214,4 +214,5 @@ yolo.py
 yolo_BYOL.py
 
 .vscode/
+.DS_Store/
 */__pycache__/
