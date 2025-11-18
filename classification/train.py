@@ -205,8 +205,8 @@ def main():
 	if args.checkpoint is not None:
 		if args.backbone == 'resnet':
 			backbone = resnet18(num_classes=10)
-		elif args.backbone == 'yolo':
-			backbone = yolo(num_classes=10)
+		# elif args.backbone == 'yolo':
+		# 	backbone = yolo(num_classes=10)
 		state_dict = torch.load(args.checkpoint)
 		if not args.resume:
 			if 'state_dict' in state_dict:
@@ -214,13 +214,13 @@ def main():
 			backbone.load_state_dict(state_dict, strict=False)
 			if args.backbone == 'resnet':
 				model = ResNet_BYOL(num_classes=10, resnet=backbone)
-			elif args.backbone == 'yolo':
-				model = Yolo_BYOL(num_classes=10, yolo_student=backbone)
+			# elif args.backbone == 'yolo':
+			# 	model = Yolo_BYOL(num_classes=10, yolo_student=backbone)
 		else:
 			if args.backbone == 'resnet':
 				model = ResNet_BYOL(num_classes=10, resnet=backbone)
-			elif args.backbone == 'yolo':
-				model = Yolo_BYOL(num_classes=10, yolo_student=backbone)
+			# elif args.backbone == 'yolo':
+			# 	model = Yolo_BYOL(num_classes=10, yolo_student=backbone)
 			model.load_state_dict(state_dict['state_dict'], strict=True)
 			start_epoch = state_dict['epoch']
 		model.cuda()
